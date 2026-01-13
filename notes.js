@@ -3,7 +3,49 @@ databases
          documents
 
 
+//
 Primary Key_>uniqueId example NRC id
+//show collections;
+//db.movies.find();
+insert()
+insertOne();
+insertMany();
+//projectin
+update();
+db.todo.find({
+     _id: ObjectId('69664a70ab662771081e2621')
+}
+  );// 1 find
+db.todo.updateOne({
+    _id: ObjectId('69664a70ab662771081e2621')},
+    [
+         {$set: {title: "updated todo task 1"}},//pipeline
+         {$unset: ["user"]}//delete field
+    ]
+);
+
+db.todo.insertMany([
+    {
+        title:"task1",
+        completed:false
+    },
+    {
+        title:"task2",
+        userId:1,
+        completed:false
+    },
+    {
+        title:"todo3",
+        completed:true,
+        user:"admin"
+    },
+    {
+        title:"todo4",
+        completed:true,
+        user:"guest"
+    }
+]);
+
 
 db.todos.insertOne({
     title:"task1",
@@ -69,6 +111,12 @@ db.students.insertMany([
 ]);
 
 // Projections
+db.products.find().skip(1).limit(1);//skip 1 get 2
+db.products.find(
+   {},            // filter → all documents
+   { is_active: 1 } // projection → only show `is_active`
+)
+db.products.insertMany(
 [
     {
         "product_id": "SKU12345",
@@ -108,4 +156,6 @@ db.students.insertMany([
             {
                 "supplier_id": "SUPP003",
                 "name": "Office Solutions Co."
-            }
+            }]
+    }
+])
